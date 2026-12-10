@@ -105,11 +105,6 @@ export function GalleryGrid({
                           <span className="font-display line-clamp-2 text-[15px] leading-snug text-ink sm:text-[16px]">
                             {title}
                           </span>
-                          {item.year ? (
-                            <span className="mt-1 block font-serif text-[12px] tracking-wide text-ink-soft">
-                              {item.year}
-                            </span>
-                          ) : null}
                         </span>
                       </button>
 
