@@ -2,14 +2,14 @@
 
 @theme {
   --font-display: "Itim", cursive;
-  --font-serif: "Itim", cursive;
   --font-script: "Itim", cursive;
   --font-hand: "Itim", cursive;
-  --font-sans: "Itim", cursive;
+  --font-serif: "Be Vietnam Pro", sans-serif;
+  --font-sans: "Be Vietnam Pro", sans-serif;
 
   --color-cream: #fff8ef;
   --color-cream-soft: #fff3e0;
-  --color-paper: #ffffff;
+  --color-paper: #fffdf9;
   --color-ink: #3a2a22;
   --color-ink-soft: #6b5348;
   --color-clay: #2f9e5a;
@@ -20,6 +20,7 @@
   --color-leaf: #2f9e5a;
   --color-gold: #f0b429;
   --color-sky: #8ecae6;
+  --color-ring: #f0e0c4;
 }
 
 html {
@@ -30,11 +31,32 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-cream);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(240, 180, 41, 0.14), transparent 42%),
+    radial-gradient(ellipse at 88% 18%, rgba(47, 158, 90, 0.08), transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 230, 168, 0.35), transparent 48%),
+    var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
 }
 
 button,
@@ -54,10 +76,37 @@ button {
     linear-gradient(180deg, #fffdf8 0%, #fff4dc 100%);
 }
 
+.hero-stage {
+  isolation: isolate;
+}
+
+.hero-art {
+  transform-origin: 58% 42%;
+  animation: hero-drift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse at 18% 72%, rgba(255, 248, 239, 0.55), transparent 42%),
+    radial-gradient(ellipse at 78% 18%, rgba(240, 180, 41, 0.18), transparent 36%),
+    radial-gradient(ellipse at 62% 58%, rgba(142, 202, 230, 0.12), transparent 40%);
+  animation: hero-glow 12s ease-in-out infinite alternate;
+}
+
+.hero-cta span {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.hero-cta:hover span {
+  transform: translateX(3px);
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -65,8 +114,225 @@ button {
   }
 }
 
+@keyframes hero-drift {
+  from {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(-1%, -0.8%, 0);
+  }
+}
+
+@keyframes hero-glow {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tile-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes detail-open {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .fade-up {
-  animation: fade-up 0.7s ease both;
+  animation: fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gallery-pattern {
+  position: relative;
+  isolation: isolate;
+}
+
+.gallery-pattern::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(240, 180, 41, 0.28) 1.1px, transparent 0),
+    radial-gradient(circle at 10px 12px, rgba(47, 158, 90, 0.16) 1px, transparent 0),
+    radial-gradient(circle at 18px 4px, rgba(142, 202, 230, 0.2) 1px, transparent 0);
+  background-size: 28px 28px, 28px 28px, 28px 28px;
+  mask-image: linear-gradient(180deg, transparent, #000 8%, #000 88%, transparent);
+}
+
+.gallery-pattern > * {
+  position: relative;
+  z-index: 1;
+}
+
+.photo-tile {
+  --tile-tilt: 0deg;
+  --rainbow-from: 20deg;
+  --rainbow: conic-gradient(
+    from var(--rainbow-from),
+    #e85d4c,
+    #f4a259,
+    #f0b429,
+    #8fce63,
+    #4caf8f,
+    #6eb6d4,
+    #8ea0d6,
+    #e07a9b,
+    #e85d4c
+  );
+  overflow: hidden;
+  border: 3.5px solid transparent;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, #fffdf9 0%, #fff7ec 100%) padding-box,
+    var(--rainbow) border-box;
+  box-shadow:
+    0 12px 28px rgba(58, 42, 34, 0.09),
+    0 0 0 1px rgba(255, 255, 255, 0.35);
+  transform: rotate(var(--tile-tilt));
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    filter 0.35s ease;
+}
+
+.photo-tile:hover {
+  transform: translateY(-4px) rotate(0deg) scale(1.01);
+  box-shadow: 0 20px 40px rgba(58, 42, 34, 0.14);
+  filter: saturate(1.06);
+}
+
+.photo-tile-frame {
+  position: relative;
+  background: #f7ecd7;
+  box-shadow: inset 0 0 0 1px rgba(58, 42, 34, 0.04);
+}
+
+.photo-tile-frame::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.photo-tile-image {
+  display: block;
+  background: #efe2c8;
+}
+
+.photo-tile-caption {
+  border-top: 1px solid rgba(240, 224, 196, 0.95);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(232, 93, 76, 0.08),
+      rgba(240, 180, 41, 0.1),
+      rgba(76, 175, 143, 0.08),
+      rgba(110, 182, 212, 0.1),
+      rgba(224, 122, 155, 0.08)
+    ),
+    linear-gradient(180deg, #fffdf9, #fff6ea);
+}
+
+.photo-tile[data-rainbow="0"] {
+  --rainbow-from: 8deg;
+}
+
+.photo-tile[data-rainbow="1"] {
+  --rainbow-from: 68deg;
+}
+
+.photo-tile[data-rainbow="2"] {
+  --rainbow-from: 128deg;
+}
+
+.photo-tile[data-rainbow="3"] {
+  --rainbow-from: 188deg;
+}
+
+.photo-tile[data-rainbow="4"] {
+  --rainbow-from: 248deg;
+}
+
+.photo-tile[data-rainbow="5"] {
+  --rainbow-from: 308deg;
+}
+
+.photo-tile-enter {
+  animation: tile-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.heart-pill {
+  display: flex;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(255, 248, 239, 0.96);
+  color: var(--color-ink);
+  box-shadow:
+    0 6px 16px rgba(58, 42, 34, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  outline: 1px solid rgba(240, 224, 196, 0.95);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.heart-pill:hover {
+  transform: scale(1.04);
+  background: #fff;
+}
+
+.detail-shell {
+  animation: detail-open 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nav-pill {
+  position: relative;
+  min-height: 2.75rem;
+  border-radius: 999px;
+  padding-inline: 0.85rem;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-pill[data-active="true"] {
+  background: rgba(47, 158, 90, 0.1);
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.nav-pill[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 28%;
+  bottom: 0.35rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-leaf);
+}
+
+.page-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--color-ink-soft);
 }
 
 .keepsake-card {
@@ -74,6 +340,44 @@ button {
   box-shadow:
     0 28px 80px rgba(58, 42, 34, 0.24),
     0 0 0 1px rgba(240, 224, 196, 0.95);
+}
+
+@property --detail-rainbow-from {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.keepsake-card.detail-rainbow {
+  --detail-rainbow-from: 0deg;
+  border: 3.5px solid transparent;
+  background:
+    linear-gradient(180deg, #fffdf9 0%, #fff6ea 100%) padding-box,
+    conic-gradient(
+      from var(--detail-rainbow-from),
+      #e85d4c,
+      #f4a259,
+      #f0b429,
+      #8fce63,
+      #4caf8f,
+      #6eb6d4,
+      #8ea0d6,
+      #e07a9b,
+      #e85d4c
+    )
+    border-box;
+  box-shadow:
+    0 28px 80px rgba(58, 42, 34, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.28);
+  animation:
+    detail-open 0.35s cubic-bezier(0.22, 1, 0.36, 1) both,
+    detail-rainbow-spin 4s linear infinite;
+}
+
+@keyframes detail-rainbow-spin {
+  to {
+    --detail-rainbow-from: 360deg;
+  }
 }
 
 .photo-mat {
@@ -96,6 +400,39 @@ button {
 
 .washi-sky {
   background: linear-gradient(180deg, rgba(142, 202, 230, 0.88), rgba(126, 186, 214, 0.7));
+}
+
+.detail-control {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.96);
+  color: var(--color-ink);
+  box-shadow:
+    0 10px 24px rgba(58, 42, 34, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  outline: 1px solid rgba(240, 224, 196, 0.95);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.detail-control:hover {
+  transform: scale(1.04);
+  background: #fff;
+}
+
+.stats-panel {
+  border-radius: 28px;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff6ea 100%);
+  box-shadow:
+    0 14px 36px rgba(58, 42, 34, 0.07),
+    0 0 0 1px rgba(240, 224, 196, 0.95);
+}
+
+.stats-thumb {
+  background: linear-gradient(180deg, #fff, #fff8ef);
+  box-shadow:
+    0 6px 14px rgba(58, 42, 34, 0.1),
+    0 0 0 1px rgba(240, 224, 196, 0.85);
 }
 
 .comment-thread {
@@ -208,7 +545,6 @@ button {
   font-size: 10px;
 }
 
-
 .location-pin {
   background: transparent;
   border: 0;
@@ -230,4 +566,148 @@ button {
   box-shadow: 0 4px 10px rgba(58, 42, 34, 0.28);
   transform: translate(-50%, -50%);
   white-space: nowrap;
+}
+
+.christmas-layer {
+  overflow: hidden;
+}
+
+.christmas-garland {
+  position: relative;
+  height: 16px;
+  margin-top: 0.15rem;
+}
+
+.christmas-garland::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 7px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #24804a, #2f9e5a, #24804a);
+  opacity: 0.7;
+}
+
+.christmas-bulb {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 14px;
+  border-radius: 40% 40% 45% 45%;
+  background: var(--bulb, #e85d4c);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 4px 10px color-mix(in srgb, var(--bulb, #e85d4c) 45%, transparent);
+  transform: translateX(-50%);
+  animation: christmas-twinkle 1.8s ease-in-out infinite;
+}
+
+.christmas-bulb::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: #c9a227;
+  transform: translateX(-50%);
+}
+
+.christmas-snow {
+  position: absolute;
+  inset: 0;
+}
+
+.christmas-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #ffe9c4 70%, transparent 75%);
+  filter: blur(0.2px);
+  animation-name: christmas-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.christmas-music-btn {
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.christmas-music-btn:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes christmas-fall {
+  from {
+    transform: translate3d(0, -10vh, 0);
+  }
+  to {
+    transform: translate3d(var(--drift, 20px), 110vh, 0);
+  }
+}
+
+@keyframes christmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    filter: brightness(0.9);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art,
+  .hero-glow,
+  .fade-up,
+  .photo-tile-enter,
+  .detail-shell,
+  .detail-rainbow,
+  .activity-sheet,
+  .christmas-flake,
+  .christmas-bulb {
+    animation: none !important;
+  }
+
+  .detail-rainbow {
+    --detail-rainbow-from: 20deg;
+  }
+
+  .hero-art {
+    transform: scale(1.05);
+  }
+
+  .christmas-flake {
+    opacity: 0.25;
+    transform: none;
+  }
+
+  .christmas-bulb {
+    opacity: 0.85;
+  }
+
+  .photo-tile,
+  .heart-pill,
+  .detail-control,
+  .christmas-music-btn {
+    transition: none !important;
+  }
+
+  .photo-tile {
+    transform: none;
+  }
+
+  .photo-tile:hover,
+  .heart-pill:hover,
+  .detail-control:hover,
+  .christmas-music-btn:hover {
+    transform: none;
+  }
 }

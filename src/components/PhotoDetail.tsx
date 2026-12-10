@@ -111,7 +111,7 @@ export function PhotoDetail({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#3a2a22]/50 p-0 backdrop-blur-[3px] sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-stretch justify-center bg-[#3a2a22]/55 p-0 backdrop-blur-[4px] sm:items-center sm:p-6"
       onClick={onClose}
     >
       <button
@@ -120,7 +120,7 @@ export function PhotoDetail({
           event.stopPropagation();
           onPrev();
         }}
-        className="absolute left-2 top-[28%] z-20 grid h-12 w-12 place-items-center rounded-full bg-paper text-2xl text-ink shadow-lg ring-2 ring-white sm:left-3 sm:top-1/2 sm:h-12 sm:w-12 sm:-translate-y-1/2"
+        className="detail-control absolute left-2 top-[28%] z-20 h-12 w-12 text-2xl sm:left-3 sm:top-1/2 sm:-translate-y-1/2"
         aria-label="Ảnh trước"
       >
         ←
@@ -131,14 +131,14 @@ export function PhotoDetail({
           event.stopPropagation();
           onNext();
         }}
-        className="absolute right-2 top-[28%] z-20 grid h-12 w-12 place-items-center rounded-full bg-paper text-2xl text-ink shadow-lg ring-2 ring-white sm:right-3 sm:top-1/2 sm:h-12 sm:w-12 sm:-translate-y-1/2"
+        className="detail-control absolute right-2 top-[28%] z-20 h-12 w-12 text-2xl sm:right-3 sm:top-1/2 sm:-translate-y-1/2"
         aria-label="Ảnh sau"
       >
         →
       </button>
 
       <article
-        className="keepsake-card relative grid h-[100dvh] w-full max-w-[1080px] grid-rows-[auto_1fr] overflow-hidden rounded-none sm:h-auto sm:max-h-[92vh] sm:grid-rows-none sm:rounded-[30px] md:grid-cols-[1.15fr_0.95fr]"
+        className="keepsake-card detail-shell detail-rainbow relative grid h-[100dvh] w-full max-w-[1080px] grid-rows-[auto_1fr] overflow-hidden rounded-none sm:h-auto sm:max-h-[92vh] sm:grid-rows-none sm:rounded-[30px] md:grid-cols-[1.15fr_0.95fr]"
         onClick={(event) => event.stopPropagation()}
         onTouchStart={swipe.onTouchStart}
         onTouchEnd={swipe.onTouchEnd}
@@ -146,15 +146,15 @@ export function PhotoDetail({
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-30 grid h-12 w-12 place-items-center rounded-full bg-paper shadow-[0_8px_22px_rgba(58,42,34,0.2)] ring-2 ring-[#f0b429]/80 sm:right-4 sm:top-4"
+          className="detail-control absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-30 h-12 w-12 sm:right-4 sm:top-4"
           aria-label="Đóng"
         >
-          <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
             <path
               d="M6 6l12 12M18 6L6 18"
               fill="none"
               stroke="#e85d4c"
-              strokeWidth="2.6"
+              strokeWidth="2.4"
               strokeLinecap="round"
             />
           </svg>
@@ -176,7 +176,7 @@ export function PhotoDetail({
                   event.stopPropagation();
                   onHeart();
                 }}
-                className={`absolute bottom-3 left-3 z-10 flex h-11 items-center justify-center rounded-full bg-[#fff8ef]/95 text-ink shadow-sm ring-1 ring-[#f0e0c4] ${
+                className={`heart-pill absolute bottom-3 left-3 z-10 text-ink ${
                   hearts > 0 ? "gap-1.5 px-3.5" : "w-11"
                 }`}
                 aria-label="Thả tim"
@@ -200,9 +200,7 @@ export function PhotoDetail({
                 <div className="h-4 w-[92%] animate-pulse rounded bg-sand" />
                 <div className="h-4 w-3/4 animate-pulse rounded bg-sand" />
               </div>
-              <p className="font-serif text-sm italic text-ink-soft">
-                Tải nội dung
-              </p>
+              <p className="font-serif text-sm italic text-ink-soft">Tải nội dung</p>
             </div>
           ) : (
             <>
@@ -210,14 +208,18 @@ export function PhotoDetail({
                 {title}
               </h2>
               {item.year ? (
-                <p className="mt-2 font-serif text-base italic text-ink-soft sm:mt-3 sm:text-lg">{item.year}</p>
+                <p className="mt-2 font-serif text-base italic text-ink-soft sm:mt-3 sm:text-lg">
+                  {item.year}
+                </p>
               ) : null}
               <div className="my-5 flex items-center gap-3 sm:my-6">
                 <span className="h-px flex-1 bg-[#f0e0c4]" />
-                <span className="text-script">♡</span>
+                <span className="font-hand text-script">♡</span>
                 <span className="h-px flex-1 bg-[#f0e0c4]" />
               </div>
-              <p className="font-serif text-[17px] leading-7 text-ink sm:text-[19px] sm:leading-8">{description}</p>
+              <p className="font-serif text-[16px] leading-7 text-ink sm:text-[18px] sm:leading-8">
+                {description}
+              </p>
             </>
           )}
           <CommentSection photoId={item.id} />
@@ -232,7 +234,7 @@ export function PhotoDetail({
                       type="button"
                       disabled={deleting}
                       onClick={() => setConfirmDelete(false)}
-                      className="min-h-12 flex-1 rounded-full bg-paper text-ink-soft"
+                      className="min-h-12 flex-1 rounded-full bg-paper text-ink-soft ring-1 ring-[#f0e0c4]"
                     >
                       Không
                     </button>
@@ -244,7 +246,9 @@ export function PhotoDetail({
                         setDeleteError(null);
                         void Promise.resolve(onDelete(item))
                           .catch((caught) => {
-                            setDeleteError(caught instanceof Error ? caught.message : "Không xóa được.");
+                            setDeleteError(
+                              caught instanceof Error ? caught.message : "Không xóa được.",
+                            );
                           })
                           .finally(() => setDeleting(false));
                       }}

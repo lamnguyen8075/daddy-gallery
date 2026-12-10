@@ -12,9 +12,11 @@ const empty = { hearts: 0, views: 0 };
 
 export function usePhotoStats() {
   const [counts, setCounts] = useState<CountsMap>({});
+  const [ready, setReady] = useState(false);
 
   const reload = useCallback(async () => {
     setCounts(await fetchPhotoCounts());
+    setReady(true);
   }, []);
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export function usePhotoStats() {
     });
   }, []);
 
-  return { counts, addHeart, addView, reload };
+  return { counts, ready, addHeart, addView, reload };
 }
 
 export function countFor(counts: CountsMap, photoId: string) {

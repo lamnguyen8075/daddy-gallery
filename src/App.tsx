@@ -4,6 +4,8 @@ import { AboutPage } from "./components/AboutPage";
 import { AdminGate } from "./components/AdminGate";
 import { AnalyticsPage } from "./components/AnalyticsPage";
 import { CameraMark } from "./components/CameraMark";
+import { ChristmasDecor } from "./components/ChristmasDecor";
+import { ChristmasMusic } from "./components/ChristmasMusic";
 import { Footer } from "./components/Footer";
 import { GalleryGrid } from "./components/GalleryGrid";
 import { Header, type AppPage, type PageId } from "./components/Header";
@@ -20,7 +22,7 @@ import { deleteGalleryImage } from "./lib/upload";
 
 export default function App() {
   const { items, loading, error, addItem, removeItem, reload } = useGalleryItems();
-  const { counts, addHeart, addView } = usePhotoStats();
+  const { counts, ready: countsReady, addHeart, addView, reload: reloadCounts } = usePhotoStats();
   const [page, setPage] = useState<AppPage>("home");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [admin, setAdmin] = useState(isAdminSession);
@@ -47,10 +49,19 @@ export default function App() {
   }, [items]);
 
   useEffect(() => {
-    if (selectedId) {
-      logClick("photo", selectedId);
-      void addView(selectedId);
+    if (!selectedId) return;
+    logClick("photo", selectedId);
+
+    // Count at most once per photo per browser tab so Strict Mode,
+    // swipe-back, and reopening the same ảnh do not inflate "lượt xem".
+    const seenKey = `xem:${selectedId}`;
+    try {
+      if (sessionStorage.getItem(seenKey)) return;
+      sessionStorage.setItem(seenKey, "1");
+    } catch {
+      // Private mode / blocked storage — still record the view.
     }
+    void addView(selectedId);
   }, [selectedId, addView]);
 
   function setPhotoInUrl(id: string | null) {
@@ -157,7 +168,9 @@ export default function App() {
   const showFab = page !== "upload" && page !== "analytics" && page !== "stats" && !selectedItem;
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-cream pb-[env(safe-area-inset-bottom)]">
+    <div className="min-h-screen overflow-x-hidden bg-transparent pb-[env(safe-area-inset-bottom)]">
+      <ChristmasDecor />
+      <ChristmasMusic />
       <Header
         page={page}
         admin={admin}
@@ -172,7 +185,13 @@ export default function App() {
       ) : page === "about" ? (
         <AboutPage onExplore={() => navigate("gallery")} />
       ) : page === "stats" ? (
-        <StatsPage items={items} counts={counts} onSelect={selectItem} />
+        <StatsPage
+          items={items}
+          counts={counts}
+          loading={loading || !countsReady}
+          onSelect={selectItem}
+          onReloadCounts={() => void reloadCounts()}
+        />
       ) : (
         <>
           {page === "home" ? <Hero onExplore={openGallery} /> : null}

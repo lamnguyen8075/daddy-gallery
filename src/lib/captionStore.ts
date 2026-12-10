@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { captionObjectPath, captionsFolder } from "./captions";
 import { galleryBucket, supabase, versionedUrl } from "./supabase";
 
@@ -7,6 +8,29 @@ export type PhotoCaption = {
 };
 
 const memory = new Map<string, PhotoCaption>();
+let version = 0;
+const listeners = new Set<() => void>();
+
+function emit() {
+  version += 1;
+  for (const listener of listeners) listener();
+}
+
+export function subscribeCaptions(onStoreChange: () => void) {
+  listeners.add(onStoreChange);
+  return () => {
+    listeners.delete(onStoreChange);
+  };
+}
+
+export function getCaptionStoreVersion() {
+  return version;
+}
+
+/** Re-render when captions are prefetched or updated. */
+export function useCaptionStoreVersion() {
+  return useSyncExternalStore(subscribeCaptions, getCaptionStoreVersion, getCaptionStoreVersion);
+}
 
 export function getCachedCaption(id: string) {
   return memory.get(id) ?? null;
@@ -14,10 +38,12 @@ export function getCachedCaption(id: string) {
 
 export function setCachedCaption(id: string, caption: PhotoCaption) {
   memory.set(id, caption);
+  emit();
 }
 
 export function clearCachedCaption(id: string) {
-  memory.delete(id);
+  if (!memory.delete(id)) return;
+  emit();
 }
 
 function parseCaption(raw: string): PhotoCaption | null {
@@ -47,6 +73,7 @@ export async function fetchStoredCaption(id: string): Promise<PhotoCaption | nul
   const caption = await readCaptionFile(captionObjectPath(id));
   if (!caption) return null;
   memory.set(id, caption);
+  emit();
   return caption;
 }
 
@@ -58,12 +85,16 @@ export async function prefetchStoredCaptions() {
   });
   if (error || !files) return;
 
+  let changed = false;
   await Promise.all(
     files.map(async (file) => {
       if (!file.name.endsWith(".json") || file.name.startsWith("_")) return;
       const id = file.name.replace(/\.json$/i, "");
       const caption = await readCaptionFile(`${captionsFolder}/${file.name}`);
-      if (caption) memory.set(id, caption);
+      if (!caption) return;
+      memory.set(id, caption);
+      changed = true;
     }),
   );
+  if (changed) emit();
 }
