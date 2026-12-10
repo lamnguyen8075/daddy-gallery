@@ -38,7 +38,7 @@ function IntroCard({ onExplore }: { onExplore: () => void }) {
         của Ba
       </h1>
       <p className="mt-3 font-serif text-[15px] leading-7 text-ink-soft sm:mt-4 sm:text-[17px] sm:leading-8">
-        Tuyết rơi nhẹ, đèn nhấp nháy — xem lại những món thủ công mùa lễ.
+        Cây dây đồng, thú kẽm nhung, chai tái chế, để đây cho dễ xem lại.
       </p>
       <button
         type="button"
